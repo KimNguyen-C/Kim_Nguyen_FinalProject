@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uni Reminder Buddy</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <div class="body-container">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Uni Reminder Buddy</h1>
+          <p>Stay organized and never miss a deadline!</p>
+        </div>
+        <nav class="nav-links">
+          <a href="/index.html">Dashboard</a>
+          <a href="/resources.html">Resources</a>
+        </nav>
+      </header>
+      <section class="hero-card">
+        <div class="hero-grid">
+          <div>
+            <h2>Plan your student week with less stress.</h2>
+            <p>
+              Add reminders, track due dates, and keep international student
+              support resources close by.
+            </p>
+          </div>
+          <div class="small-stat">
+            <span class="stat-label">
+              <span class="icon-badge icon-light">
+                <img src="images/user-svgrepo-com.svg" alt="User icon" />
+              </span>
+              Current user
+            </span>
+            <strong id="studentName">Kim Nguyen</strong>
+            <span id="studentLanguage">Language preference: English</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="main-grid">
+        <div class="card">
+          <div class="section-heading">
+            <span class="icon-badge">
+              <img src="images/tasks-all-svgrepo-com.svg" alt="" />
+            </span>
+            <div>
+              <h2>Add or Update Task</h2>
+              <p>Use the form below to build a simple reminder list.</p>
+            </div>
+          </div>
+          <form id="taskForm">
+            <input type="hidden" id="taskId" />
+
+            <label for="title">
+              Task title
+              <input
+                id="title"
+                name="title"
+                type="text"
+                placeholder="Ex: Submit housing form"
+                required
+              />
+            </label>
+
+            <label for="category">
+              Category
+              <select id="category" name="category">
+                <option>Academics</option>
+                <option>Immigration</option>
+                <option>Housing</option>
+                <option>Finance</option>
+                <option selected>General</option>
+              </select>
+            </label>
+
+            <label for="dueDate">
+              Due date
+              <input id="dueDate" name="dueDate" type="date" />
+            </label>
+            <label for="phoneNumber">
+              Phone number for SMS reminder
+              <input
+                id="phoneNumber"
+                name="phoneNumber"
+                type="tel"
+                placeholder="Ex: +13175551234"
+              />
+            </label>
+
+            <label for="priority">
+              Priority
+              <select id="priority" name="priority">
+                <option>High</option>
+                <option selected>Medium</option>
+                <option>Low</option>
+              </select>
+            </label>
+
+            <label for="completed">
+              Status
+              <select id="completed" name="completed">
+                <option value="0" selected>Not completed</option>
+                <option value="1">Completed</option>
+              </select>
+            </label>
+
+            <div class="task-actions">
+              <button class="btn-primary" type="submit">Save Task</button>
+              <button class="btn-secondary" id="resetBtn" type="button">
+                Clear Form
+              </button>
+            </div>
+          </form>
+
+          <div class="success-banner" id="successBanner"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-heading">
+            <span class="icon-badge">TD</span>
+            <div>
+              <h2>Your Task Dashboard</h2>
+              <p>Review what is active, completed, and coming up next.</p>
+            </div>
+          </div>
+          <div class="hero-grid" style="margin-bottom: 18px">
+            <div class="small-stat">
+              <span class="stat-label"
+                ><span class="icon-badge icon-light">
+                  <img src="images/tasks-all-svgrepo-com.svg" alt="" />
+                </span>
+                Total tasks</span
+              >
+              <strong id="taskCount">0</strong>
+            </div>
+            <div class="small-stat">
+              <span class="stat-label"
+                ><span class="icon-badge icon-light">
+                  <img src="images/reminder-svgrepo-com.svg" alt="" />
+                </span>
+                Next reminder</span
+              >
+              <strong id="nextReminder">No upcoming task</strong>
+            </div>
+          </div>
+
+          <div class="task-list" id="taskList"></div>
+          <div class="empty-state" id="emptyState">
+            No tasks yet. Add your first reminder.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

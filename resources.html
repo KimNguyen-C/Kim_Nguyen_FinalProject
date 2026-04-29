@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uni Reminder Buddy Resources</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="body-container">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Resources & Checklist</h1>
+          <p>
+            Build a quick personalized OIA checklist and keep useful support
+            links in one spot.
+          </p>
+        </div>
+
+        <nav class="nav-links">
+          <a href="/index.html">Dashboard</a>
+          <a href="/resources.html">Resources</a>
+        </nav>
+      </header>
+
+      <section class="resources-grid">
+        <div class="card">
+          <div class="section-heading">
+            <span class="icon-badge">
+              <img src="images/pdf-svgrepo-com.svg" alt="" />
+            </span>
+            <div>
+              <h2>Personalized OIA Checklist PDF</h2>
+              <p>Fill in your details, then download a polished checklist.</p>
+            </div>
+          </div>
+          <form id="pdfForm">
+            <label for="studentFullName">
+              Student name
+              <input
+                id="studentFullName"
+                type="text"
+                placeholder="Ex: Kim Nguyen"
+                required
+              />
+            </label>
+
+            <label for="programName">
+              Program or major
+              <input
+                id="programName"
+                type="text"
+                placeholder="Ex: Informatics"
+                required
+              />
+            </label>
+
+            <label for="arrivalTerm">
+              Arrival term
+              <input
+                id="arrivalTerm"
+                type="text"
+                placeholder="Ex: Fall 2026"
+                required
+              />
+            </label>
+
+            <div class="task-actions">
+              <button class="btn-primary" type="submit">Generate PDF</button>
+            </div>
+          </form>
+
+          <div class="success-banner" id="resourceSuccess"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-heading">
+            <span class="icon-badge">
+              <img src="images/info-1-svgrepo-com (1).svg" alt="" />
+            </span>
+            <div>
+              <h2>Helpful Student Resources</h2>
+              <p>Quick references that feel useful on day one.</p>
+            </div>
+          </div>
+          <div class="resource-list">
+            <div class="resource-item">
+              <span class="resource-tag">OIS</span>
+              <strong>Office of International Services</strong>
+              <p>
+                Use it for immigration updates, onboarding, and check-in
+                support.
+              </p>
+            </div>
+            <div class="resource-item">
+              <span class="resource-tag">ADV</span>
+              <strong>Academic Advising</strong>
+              <p>
+                Plan courses, review degree progress, and ask about class
+                registration.
+              </p>
+            </div>
+            <div class="resource-item">
+              <span class="resource-tag">HLT</span>
+              <strong>Student Health Center</strong>
+              <p>
+                Keep vaccine records, insurance questions, and wellness support
+                organized.
+              </p>
+            </div>
+            <div class="resource-item">
+              <span class="resource-tag">HSG</span>
+              <strong>Student Housing</strong>
+              <p>
+                Track move-in steps, meal plan details, and housing deadlines.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-heading">
+            <span class="icon-badge">
+              <img src="images/checklist-svgrepo-com.svg" alt="" />
+            </span>
+            <div>
+              <h2>Checklist Preview</h2>
+              <p>
+                A simple preview of the personalized items going into the PDF.
+              </p>
+            </div>
+          </div>
+          <div class="checklist-preview" id="checklistPreview">
+            <div class="resource-item">
+              Bring passport and immigration documents.
+            </div>
+            <div class="resource-item">
+              Complete OIA check-in after arrival.
+            </div>
+            <div class="resource-item">
+              Review course registration and advising notes.
+            </div>
+            <div class="resource-item">
+              Set reminders for tuition, housing, and health forms.
+            </div>
+          </div>
+          <p class="footer-note">
+            The PDF generator fills in your name, program, and term to make this
+            feel personalized.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <script src="/resources.js"></script>
+  </body>
+</html>
